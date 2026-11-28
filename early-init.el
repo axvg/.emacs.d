@@ -30,6 +30,17 @@
 ;; Use `:ensure nil' in packages you *don't* want to install
 (setq use-package-always-ensure t)
 
+;; Keep Custom and package.el from writing into init.el
+(setq custom-file (locate-user-emacs-file "custom.el"))
+
+;; The gpg of Git for Windows cannot read c:/ paths, so the GNU ELPA
+;; signature check fails. Use the native one: scoop install gnupg
+(when (eq system-type 'windows-nt)
+  (let ((gpg (expand-file-name "scoop/apps/gnupg/current/bin/gpg.exe"
+                               (getenv "USERPROFILE"))))
+    (when (file-exists-p gpg)
+      (customize-set-variable 'epg-gpg-program gpg))))
+
 ;; Setting *-resize-pixelwise to `t' lets frames/windows resize
 ;; smoothly at sub-character increments
 (setq frame-resize-pixelwise t)
