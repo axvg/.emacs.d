@@ -79,7 +79,8 @@
 
 (use-package yaml-mode)
 
-(use-package json-mode)
+(use-package json-mode
+  :defer t)
 
 ;; Emacs ships with a lot of popular programming language modes. If it's not
 ;; built in, you're almost certain to find a mode for the language you're
@@ -97,6 +98,7 @@
 
 (use-package eglot
   ;; no :ensure t here because it's built-in
+  :defer t                              ; loads on M-x eglot, saves 1.8 s at startup
 
   ;; Configure hooks to automatically turn-on eglot for selected modes
   ; :hook

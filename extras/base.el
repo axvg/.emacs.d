@@ -165,6 +165,7 @@
 
 ;; Eat: Emulate A Terminal
 (use-package eat
+  :if (not (eq system-type 'windows-nt)) ; Eat needs a Unix pty
   :custom
   (eat-term-name "xterm")
   :config
