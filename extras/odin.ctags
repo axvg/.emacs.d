@@ -1,0 +1,8 @@
+--langdef=Odin
+--map-Odin=+.odin
+--kinddef-Odin=f,proc,procedures
+--kinddef-Odin=t,type,structs, enums and unions
+--kinddef-Odin=c,const,constants
+--regex-Odin=/^[ \t]*([A-Za-z_][A-Za-z0-9_]*)[ \t]*::[ \t]*(#[a-z_]+[ \t]+)*proc/\1/f/{exclusive}
+--regex-Odin=/^[ \t]*([A-Za-z_][A-Za-z0-9_]*)[ \t]*::[ \t]*(struct|enum|union|distinct|bit_set|bit_field)/\1/t/{exclusive}
+--regex-Odin=/^([A-Za-z_][A-Za-z0-9_]*)[ \t]*::/\1/c/
