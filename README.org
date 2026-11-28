@@ -2,6 +2,28 @@
 
 A foundation for a better Emacs experience
 
+* This fork
+My config for Windows, on top of [[https://codeberg.org/ashton314/emacs-bedrock][Emacs Bedrock]]. The upstream text starts at the Synopsis below.
+
+- VS Code keys. The full list is in [[file:HOTKEYS.md][HOTKEYS.md]].
+- Tabs, file tree, git marks in the margin, multiple cursors.
+- Go, Odin, TypeScript, JavaScript, HTML, CSS, C++ and Rust with tree-sitter.
+- Go to definition with ctags. A language server starts only when you ask (=C-c l=).
+- AI chat in a side window on =C-S-i= (gptel).
+
+My changes are in =extras/vscode.el= and =extras/ai.el=, plus a few lines in the other files.
+
+** Install on Windows
+#+begin_src sh
+scoop bucket add extras
+scoop install emacs universal-ctags gnupg ripgrep
+git clone https://github.com/axvg/.emacs.d %USERPROFILE%\.emacs.d
+#+end_src
+
+You also need =gcc= in your PATH (for example from MSYS2) to build the tree-sitter grammars, and the font "Symbols Nerd Font Mono" for the icons.
+
+For the AI chat, set =GEMINI_API_KEY=, =ANTHROPIC_API_KEY= or =OPENAI_API_KEY= as an environment variable.
+
 * Synopsis
 An /extremely/ minimal Emacs starter kit that uses no external packages by default. Intended to be copied once and then modified as the user grows in knowledge and power.
 
